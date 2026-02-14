@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AnonRoom — Host</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+body{
+  font-family:Poppins;
+  background:#0f172a;
+  color:white;
+  text-align:center;
+  padding:40px;
+}
+
+.card{
+  background:rgba(255,255,255,0.05);
+  padding:25px;
+  border-radius:18px;
+  width:420px;
+  margin:auto;
+}
+
+input, button{
+  padding:12px;
+  margin:10px;
+  border-radius:10px;
+  border:none;
+}
+
+button{
+  background:#22d3ee;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.result-bar{
+  background:#1e293b;
+  border-radius:10px;
+  margin:10px 0;
+}
+
+.fill{
+  height:10px;
+  background:#22d3ee;
+  border-radius:10px;
+}
+
+.timer{
+  font-size:22px;
+  margin:15px;
+  color:#f43f5e;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<h2>Room Code: <span id="roomCode"></span></h2>
+
+<input id="question" placeholder="Type question">
+
+<br>
+
+<input id="optA" placeholder="Option A">
+<input id="optB" placeholder="Option B">
+<input id="optC" placeholder="Option C">
+
+<br>
+
+<button onclick="startPoll()">Start Poll</button>
+
+<div class="timer" id="timer"></div>
+
+<h3>Live Results</h3>
+<div id="results"></div>
+
+<p id="members">👥 Members: 3</p>
+
+</div>
+
+<script>
+
+document.getElementById("roomCode").innerText =
+localStorage.getItem("room");
+
+function startPoll(){
+
+let poll = {
+  q: question.value,
+  A: optA.value,
+  B: optB.value,
+  C: optC.value,
+  votes:{A:0,B:0,C:0}
+};
+
+localStorage.setItem("poll", JSON.stringify(poll));
+startTimer();
+}
+
+function startTimer(){
+let time = 15;
+timer.innerText = "Time: " + time;
+
+let t = setInterval(()=>{
+  time--;
+  timer.innerText = "Time: " + time;
+
+  if(time<=0){
+    clearInterval(t);
+    showResults();
+  }
+},1000);
+}
+
+function showResults(){
+let poll = JSON.parse(localStorage.getItem("poll"));
+
+results.innerHTML = `
+${poll.A}
+<div class="result-bar">
+  <div class="fill" style="width:${poll.votes.A*10}%"></div>
+</div>
+
+${poll.B}
+<div class="result-bar">
+  <div class="fill" style="width:${poll.votes.B*10}%"></div>
+</div>
+
+${poll.C}
+<div class="result-bar">
+  <div class="fill" style="width:${poll.votes.C*10}%"></div>
+</div>
+`;
+}
+
+</script>
+
+</body>
+</html>

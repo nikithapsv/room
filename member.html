@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Member</title>
+
+<style>
+body{
+  background:#020617;
+  color:white;
+  text-align:center;
+  padding:40px;
+  font-family:Poppins;
+}
+
+button{
+  padding:12px;
+  margin:10px;
+  border-radius:10px;
+  border:none;
+  background:#f472b6;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<h2 id="question">Waiting...</h2>
+
+<div id="options"></div>
+
+<h3>React Anonymously</h3>
+<button onclick="react('👍')">👍</button>
+<button onclick="react('😂')">😂</button>
+<button onclick="react('😮')">😮</button>
+
+<script>
+
+let poll = JSON.parse(localStorage.getItem("poll"));
+
+if(poll){
+question.innerText = poll.q;
+
+options.innerHTML = `
+<button onclick="vote('A')">${poll.A}</button>
+<button onclick="vote('B')">${poll.B}</button>
+<button onclick="vote('C')">${poll.C}</button>
+`;
+}
+
+function vote(opt){
+poll.votes[opt]++;
+localStorage.setItem("poll", JSON.stringify(poll));
+alert("Answer submitted anonymously!");
+}
+
+function react(emoji){
+alert("Reaction sent " + emoji);
+}
+
+</script>
+
+</body>
+</html>
